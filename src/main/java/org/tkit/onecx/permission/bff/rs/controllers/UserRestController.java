@@ -19,6 +19,7 @@ import gen.org.tkit.onecx.permission.client.api.PermissionInternalApi;
 import gen.org.tkit.onecx.permission.client.api.RoleInternalApi;
 import gen.org.tkit.onecx.permission.client.model.PermissionPageResult;
 import gen.org.tkit.onecx.permission.client.model.RolePageResult;
+import gen.org.tkit.onecx.permission.client.model.RolesTokenRequest;
 import gen.org.tkit.onecx.permission.client.model.UserAssignmentPageResult;
 
 public class UserRestController implements UserApiService {
@@ -66,7 +67,8 @@ public class UserRestController implements UserApiService {
     @Override
     public Response getTokenRoles() {
         var token = headers.getHeaderString(AUTHORIZATION);
-        try (Response response = roleClient.getTokenRoles(token)) {
+        var request = new RolesTokenRequest().token(token);
+        try (Response response = roleClient.getTokenRoles(request)) {
             return Response.status(response.getStatus()).entity(response.readEntity(String[].class)).build();
         }
     }
