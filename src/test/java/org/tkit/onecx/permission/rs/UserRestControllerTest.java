@@ -73,12 +73,14 @@ class UserRestControllerTest extends AbstractTest {
         String token = keycloakClient.getAccessToken(ADMIN);
         var testToken = "Bearer " + token;
 
+        var request = new RolesTokenRequest().token(testToken);
+
         List<String> roles = new ArrayList<>();
         roles.add("role1");
         mockServerClient.when(request().withPath("/internal/roles/token").withMethod(HttpMethod.POST)
-                .withBody(testToken))
+                .withBody(JsonBody.json(request)))
                 .withId("mock1")
-                .respond(httpRequest -> response().withStatusCode(Response.Status.OK.getStatusCode())
+                .respond(response().withStatusCode(Response.Status.OK.getStatusCode())
                         .withContentType(MediaType.APPLICATION_JSON)
                         .withBody(JsonBody.json(roles)));
 
